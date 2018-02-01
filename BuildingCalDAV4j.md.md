@@ -2,13 +2,13 @@
 
 Caldav4j requires Java 1.6
 
-## Get Maven 2.x ##
+## Get Maven ##
 
 [Download](http://maven.apache.org/download.html) and install the latest version of the Maven build tool.
 
 ## Get the source ##
 
-Checkout the CalDAV4j [source](http://code.google.com/p/caldav4j/source) code.
+Checkout the CalDAV4j [source](https://github.com/caldav4j/caldav4j/) code.
 
 ## Build without Tests ##
 
