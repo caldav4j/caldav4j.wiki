@@ -97,10 +97,20 @@ A: yes. Samsung has written Caldav support for Android Calendar  using  caldav4j
 Q: how can I trace the communication between client and server?
 
 A: Tracing the client-server communication is crucial to debug your application. The best way to do it is to:
-  * set httpclient.wire logging to DEBUG in [src/test/resources/log4j.xml](http://code.google.com/p/caldav4j/source/browse/trunk/src/test/resources/log4j.xml)
+  * HttpClient3 set httpclient.wire logging to DEBUG in [src/test/resources/log4j.xml](http://code.google.com/p/caldav4j/source/browse/trunk/src/test/resources/log4j.xml)
 ```
   <logger name="httpclient.wire">
     <level value="DEBUG"/>
   </logger>
 ```
+
+  * HttpClient4 (http4client-dev branch) use
+
+```
+  <logger name="org.apache.http.wire">
+    <level value="DEBUG"/>
+  </logger>
+```
+
+
   * check if request-responses are caldav compliant
