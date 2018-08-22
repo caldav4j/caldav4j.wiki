@@ -11,7 +11,7 @@ While we're moving to <a href='http://jackrabbit.apache.org/jackrabbit-webdav-li
 <br>
 </td><td width='15%'>
 <b>Main Contributors</b><br />
-<a href='http://www.babel.it/en.html'><img src='http://www.babel.it/templates/rt_panacea_j15/images/logo/light/logo.png' /></a>
+<a href='http://www.par-tec.it'><img src='https://www.par-tec.it/images/img_Par-Tec/logo.png' /></a>
 <a href='http://www.osafoundation.org'><img src='http://upload.wikimedia.org/wikipedia/commons/5/57/Chandler-superdog.png' /></a> OSAFoundation<br>
 <br>
 </td></tr></table>
