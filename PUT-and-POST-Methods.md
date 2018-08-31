@@ -2,7 +2,7 @@ The `HttpPutMethod`, is an extension of the `HttpPut` class in HttpClient 4.x, t
 
 **NOTE:** If you do not intend to do use PUT and POST methods with Calendar specific functionality, then just use the general classes, i.e. use `HttpPut` or `HttpPost` instead.
 
-These two classes in their functionality are the same. Their constructors in general are of the form:
+These two classes in their API's are the similar, implementing method specific functionality of course.. Their constructors in general are of the form:
 
 ```java
 public HttpPutMethod(URI uri, CalendarRequest calendarRequest, CalendarOutputter calendarOutputter) { ... }
