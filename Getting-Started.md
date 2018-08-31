@@ -7,9 +7,7 @@ CalDAV4j is client library which provides a high level API for implementing the 
 
 We do this, by leveraging the [iCal4j](https://ical4j.github.io/about/), [Apache Jackrabbit-WebDAV](https://jackrabbit.apache.org/jcr/components/jackrabbit-webdav-library.html) and [Apache HttpComponents Client](https://hc.apache.org/httpcomponents-client-ga/index.html) projects.
 
-On a high level the simplest way to use this library is through the CalDAVCollection class. Here's a quick overview on how to use it:
-
-From version 1.0.0, we can expect these to work.
+On a high level, the simplest way to use this library is through the CalDAVCollection class. Here's a quick overview on how to use it:
 
 ```java
 // Path to CalDAV Calendar
@@ -26,9 +24,9 @@ HttpClient httpclient = HttpClients.createDefault();
 Calendar cal = ...
 collection.add(httpclient, cal);
 
-// Deleting a resources
+// Deleting resources
 String path_del = uri + "/" + ICalendarUtils.getUIDValue(cal) + ".ics"
 collection.delete(httpclient, path_del)
 ```
 
-There are more complex API's available in CalDAVCollection and the library which will allow you to interact with the CalDAV Server.
+There are more complex API's available in CalDAVCollection and the library which will allow you to interact with the CalDAV Server. Look at the other Wiki pages for more info.
