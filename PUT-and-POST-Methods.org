@@ -1,0 +1,88 @@
+#+TITLE: PUT and POST Methods
+* Overview
+The =HttpPutMethod=, is an extension of the =HttpPut= class in HttpClient 4.x, to allow calendar specific settings to be applied. Similarly, =HttpPostMethod= is an extension of the =HttpPost=, for the same reasons.
+
+*NOTE:* If you do not intend to do use PUT and POST methods with Calendar specific functionality, then just use the general classes, i.e. use =HttpPut= or =HttpPost= instead.
+
+These two classes in their API's are the similar, implementing method specific functionality of course.. Their constructors in general are of the form:
+
+#+BEGIN_SRC java
+public HttpPutMethod(URI uri, CalendarRequest calendarRequest, CalendarOutputter calendarOutputter) { ... }
+#+END_SRC
+
+and
+
+#+BEGIN_SRC java
+public HttpPostMethod(URI uri, CalendarRequest calendarRequest, CalendarOutputter calendarOutputter) { ... }
+#+END_SRC
+
+The two main things to note are these require a CalendarRequest object, and CalendarOutputterObjects.
+
+ * =com.github.caldav4j.model.request.CalendarRequest=: This object represents a marshalling object representing the parameters to be used along with PUT or POST. In essence it is a simple container class.
+ * =net.fortuna.ical4j.data.CalendarOutputter=: These are required to produce the String versions of the Calendar request.
+** CalendarRequest Objects
+
+This object presents a collation of all the common Calendar based objects that can be accessed and set, through their own getters and setters.
+
+Current list of properties is as follows:
+
+ - =net.fortuna.ical4j.model.Calendar  calendar= : Calendar to be used as a PUT or POST request body
+ - =Charset charset= : Represents the character set of the Calendar to be used for the HTTP Request body. This defaults to =Charset.defaultCharset()= if none is provided, which is the JVM's character set.
+ - =Set<String> etags= : Set of unique etags, defining the request. These according to [[https://tools.ietf.org/html/rfc2616#section-14.19][RFC 2616 Section 14.19]] or [[https://tools.ietf.org/html/rfc7232#section-2.3][RFC 7232 Sec 2.3]] represents the unique id referring to the object, at the current state. Note this has to be a quoted string, i.e. ="\"ETAG-Value\""=
+ - =boolean allEtags= : Specify that all etags are accepted. This implies a value of =*= for the etag. Note: if =allEtags= is set and we also have some objects in =etags=, then =allEtags= value is given preference.
+ - =boolean ifMatch= : If true specfies that the etag should should be matched. This adds an =If-Match= header with those etags. For more info refer to the [[https://tools.ietf.org/html/rfc2616#section-14.24][RFC 2616 Section 14.24]].
+ - =boolean ifNoneMatch= : If true specfies that the etag should not be match. This adds an =If--None-Match= header with those etags. For more info refer to the [[https://tools.ietf.org/html/rfc2616#section-14.26][RFC 2616 Section 14.26]].
+
+   Note: If =ifMatch= and =ifNoneMatch= are both set to =true= then, =ifMatch= value is given preference.
+** CalendarOutputter object
+This object is necessary to set the Request body for the Http request. If one is using =CalDAV4jMethodFactory= for construction of the method objects, then setting the =CalendarOutputter= object is not needed and is done implicitly.
+* Examples
+** Creation of CalendarRequest objects
+Note: For creation of =Calendar= objects, please refer to iCal4j's documentation [[https://ical4j.github.io/docs/][here]] and [[https://github.com/ical4j/ical4j/wiki][here]]
+
+For more ways, refer to the javadocs of this object.
+
+*** Ex 1
+#+BEGIN_SRC java
+Calendar calendar = ...;
+
+CalendarRequest cr = new CalendarRequest(calendar);
+#+END_SRC
+*** Ex 2
+#+BEGIN_SRC java
+VEvent event = ...;
+CalendarRequest cr = new CalendarRequest();
+cr.setCalendar(event);
+#+END_SRC
+*** Ex 3
+#+BEGIN_SRC java
+Calendar calendar = ...;
+
+CalendarRequest cr = new CalendarRequest();
+cr.setCalendar(calendar);
+cr.setAllEtags(true);
+cr.setCharset(Charset.forName("UTF-8"));
+
+cr.addEtag("\"E2\""); // Quoted
+cr.setIfMatch(true);
+cr.setIfNoneMatch(true);
+#+END_SRC
+** Creation of PUT and POST Methods
+*** PUT
+**** With CalDAV4jfactory
+#+BEGIN_SRC java
+String uri = "http://example.com";
+CalendarRequest cr = ... ;
+
+CalDAV4JMethodFactory factory = new CalDAV4JMethodFactory();
+HttpPutMethod method = factory.createPutMethod(uri, cr);
+#+END_SRC
+**** Without
+
+#+BEGIN_SRC java
+String uri = "http://example.com";
+CalendarRequest cr = ... ;
+CalendarOutputter outputter = new CalendarOutputter(/* Custom params */);
+		
+HttpPutMethod method = new HttpPutMethod(uri, cr, outputter);
+#+END_SRC
