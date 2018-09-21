@@ -5,8 +5,6 @@ CalDAV4j is a java library implementing the CalDAV protocol for the client side 
 <br>
 CalDAV4j makes it easy to issue complex queries to a caldav server, supporting free-busy and calendar-collections. Moreover, it supports the standard adding and removal of events.<br>
 <br>
-CalDAV4j used to have a version which extends the Android Calendar App with Caldav Sync implementation for Android.
-<br>
 </td><td width='15%'>
 <b>Main Contributors</b><br />
 <a href='http://www.par-tec.it'><img src='https://www.par-tec.it/images/img_Par-Tec/logo.png' /></a>
@@ -14,24 +12,32 @@ CalDAV4j used to have a version which extends the Android Calendar App with Cald
 <br>
 </td></tr></table>
 
+# CalDAV4j Overview
+
+|              |                                                                                                                                                                             |
+|--------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Build Status | [![Build Status](https://travis-ci.org/caldav4j/caldav4j.svg?branch=master)](https://travis-ci.org/caldav4j/caldav4j)                                                       |
+| Maven        | [![Maven Status](https://maven-badges.herokuapp.com/maven-central/com.github.caldav4j/caldav4j/badge.svg)](https://search.maven.org/artifact/com.github.caldav4j/caldav4j/) |
+| License      | [![Apache 2.0 License](https://img.shields.io/hexpm/l/plug.svg)](https://www.apache.org/licenses/LICENSE-2.0)                                                               |
+
 # CalDAV4j
 
 ## Goals
 
- - A high level API to work with CalDAV: This API works at the level of iCal4j objects, and allows for high level operations. All the "hard" protocol work that you need to do to make this happen is hidden from the end user.
+ - _High-Level CalDAV API's:_ This API works at the level of iCal4j objects, and allows for high level operations. All the "hard" protocol work that you need to do to make this happen is hidden from the end user.
 
- - A flexible query language support: An easy and flexible query language (eg. for events in a given date range); and Recurring event management (eg. updating master events and recurrence instances).
+ - _Low Level API Access:_ Let's you work at the Http/WebDAV/CalDAV protocol level by creating instances of HttpMethods (like GetMethod, MkCalendar, ReportMethod, etc.) and executing them.
 
- - Low Level API Access: Let's you work at the Http/WebDAV/CalDAV protocol level by creating instances of HttpMethods (like GetMethod, MkCalendar, ReportMethod) and executing them.
+ - _Flexible query language support:_ An easy and flexible query language (eg. for events in a given date range); and Recurring event management (eg. updating master events and recurrence instances).
 
- - Performance: When possible, caches (such as caches of etags and icalendar resources) are maintained so that network chatter and parsing of icalender files is minimized.
+ - _Performance:_ When possible, caches (such as caches of etags and icalendar resources) are maintained so that network chatter and parsing of icalender files is minimized.
 
- - Compliance: We aim to be compliant with the following specs:
+ - _Compliance:_ We aim to be compliant with the following specs:
    * CalDAV spec and updates. ([RFC 4791](https://tools.ietf.org/html/rfc4791), [RFC 7809](https://tools.ietf.org/html/rfc7809))
    * CalDAV Scheduling specs. (Work in Progress, [RFC 6638](https://tools.ietf.org/html/rfc6638))
    * Reliability: Many functional tests and the "rails" for checking your caldav implementation support.
 
-# Using
+# Using CalDAV4j in your code
 
 CalDav4j is currently on Maven Central, thus to add it, you can add a dependancy by adding the following to the `pom.xml`:
 
@@ -49,7 +55,9 @@ Gradle:
 compile 'com.github.caldav4j:caldav4j:1.0-SNAPSHOT'
 ```
 
-The unit tests are the best place right now to see how to use CalDAV4j. Tutorials and more documentation are forthcoming.
+For more information on how to add CalDAV4j into your code, please refer to: https://search.maven.org/artifact/com.github.caldav4j/caldav4j/
+
+The unit tests are currently best place right now to see how to use CalDAV4j. Tutorials and more documentation are forthcoming.
 
 # Building
 
@@ -86,13 +94,14 @@ CalDAV4j is licensed under the Apache 2.0 License
    - Par-Tec
    - OSAFoundation (No longer contributing)
  * Individuals
-   - Roberto Polli (@ioggstream)
-   - Ankush Mishra (@The_Antimist)
-   - Mark Hobson (@markhobson)
+   - Roberto Polli ([@ioggstream](https://github.com/ioggstream))
+   - Ankush Mishra ([@TheAntimist](https://github.com/TheAntimist))
+   - Mark Hobson ([@markhobson](https://github.com/markhobson))
    - Bobby Rullo
+   - [@alexander233](https://github.com/alexander233)
 
-# Changelog
+# Current Status
 
 CalDAV4j 0.9.1 is the current (tagged) release and 1.0-SNAPSHOT is the current development branch.
 
-For more info, refer to this [page](https://github.com/caldav4j/caldav4j/wiki/Changelog)
+For the complete changelog, refer to this [page](https://github.com/caldav4j/caldav4j/wiki/Changelog).
