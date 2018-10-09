@@ -102,6 +102,6 @@ CalDAV4j is licensed under the Apache 2.0 License
 
 # Current Status
 
-CalDAV4j 0.9.1 is the current (tagged) release and 1.0-SNAPSHOT is the current development branch.
+CalDAV4j 0.9.2 is the current stable release and 1.0.0-rc.1 is the current development branch.
 
 For the complete changelog, refer to this [page](https://github.com/caldav4j/caldav4j/wiki/Changelog).
