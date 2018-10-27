@@ -45,19 +45,23 @@ CalDav4j is currently on Maven Central, thus to add it, you can add a dependancy
 <dependency>
     <groupId>com.github.caldav4j</groupId>
     <artifactId>caldav4j</artifactId>
-    <version>1.0-SNAPSHOT</version>
+    <version>0.9.2</version>
 </dependency>
 ```
 
 Gradle:
 
 ```
-compile 'com.github.caldav4j:caldav4j:1.0-SNAPSHOT'
+compile 'com.github.caldav4j:caldav4j:0.9.2'
 ```
 
 For more information on how to add CalDAV4j into your code, please refer to: https://search.maven.org/artifact/com.github.caldav4j/caldav4j/
 
-The unit tests are currently best place right now to see how to use CalDAV4j. Tutorials and more documentation are forthcoming.
+There are two versions currently `0.9.2` (Stable based on HttpClient 3.x) and `1.0.0-rc.1` (Dev branch based on HttpClient 4.x) depending on which version of HttpClient you want to use will determine the version to use.
+
+# Documentation
+
+The unit tests are currently best place right now to see how to use CalDAV4j. Documentation can be found on the [wiki](https://github.com/caldav4j/caldav4j/wiki)
 
 # Building
 
