@@ -28,7 +28,7 @@ Current list of properties is as follows:
 
  - =net.fortuna.ical4j.model.Calendar  calendar= : Calendar to be used as a PUT or POST request body
  - =Charset charset= : Represents the character set of the Calendar to be used for the HTTP Request body. This defaults to =Charset.defaultCharset()= if none is provided, which is the JVM's character set.
- - =Set<String> etags= : Set of unique etags, defining the request. These according to [[https://tools.ietf.org/html/rfc2616#section-14.19][RFC 2616 Section 14.19]] or [[https://tools.ietf.org/html/rfc7232#section-2.3][RFC 7232 Sec 2.3]] represents the unique id referring to the object, at the current state. Note this has to be a quoted string, i.e. ="\"ETAG-Value\""=
+ - =Set<String> etags= : Set of unique etags, defining the request. These according to [[https://tools.ietf.org/html/rfc2616#section-14.19][RFC 2616 Section 14.19]] or [[https://tools.ietf.org/html/rfc7232#section-2.3][RFC 7232 Sec 2.3]] represents the unique id referring to the object, at the current state. Note this has to be a quoted string, i.e. "ETAG-Value"
  - =boolean allEtags= : Specify that all etags are accepted. This implies a value of =*= for the etag. Note: if =allEtags= is set and we also have some objects in =etags=, then =allEtags= value is given preference.
  - =boolean ifMatch= : If true specfies that the etag should should be matched. This adds an =If-Match= header with those etags. For more info refer to the [[https://tools.ietf.org/html/rfc2616#section-14.24][RFC 2616 Section 14.24]].
  - =boolean ifNoneMatch= : If true specfies that the etag should not be match. This adds an =If--None-Match= header with those etags. For more info refer to the [[https://tools.ietf.org/html/rfc2616#section-14.26][RFC 2616 Section 14.26]].
@@ -67,6 +67,32 @@ cr.addEtag("\"E2\""); // Quoted
 cr.setIfMatch(true);
 cr.setIfNoneMatch(true);
 #+END_SRC
+
+*** Ex 4
+
+#+BEGIN_SRC java
+Calendar calendar = ...;
+boolean allEtags = true, ifMatch = false, ifNoneMatch = True;
+
+Set<String> etags = new HashSet<>();
+
+etags.add("\"E2\""); // Quoted Etag
+
+// All constructor args version.
+// Note: If allEtags and etags are both set, then allEtags is given preference.
+CalendarRequest cr = new CalendarRequest(calendar, Charset.forName("UTF-8"), etags, ifMatch, ifNoneMatch, allEtags);
+
+// Alternate Version
+CalendarRequest cr1 = new CalendarRequest(calendar, etags, ifMatch, ifNoneMatch);
+cr1.setCharset(Charset.forName("UTF-8"));
+
+// Alternate version for Matching all Etags
+
+CalendarRequest cr2 = new CalendarRequest(calendar, ifMatch, ifNoneMatch, allEtags);
+cr2.setCharset(Charset.forName("UTF-8"));
+
+#+END_SRC
+
 ** Creation of PUT and POST Methods
 *** PUT
 **** With CalDAV4jfactory
