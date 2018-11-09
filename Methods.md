@@ -3,7 +3,7 @@ Currently for more complex handling and specific use case scenarios you can use 
  * [PUT](https://github.com/caldav4j/caldav4j/wiki/PUT-and-POST-Methods)
  * [POST](https://github.com/caldav4j/caldav4j/wiki/PUT-and-POST-Methods)
  * DELETE
- * GET
+ * [GET](https://github.com/caldav4j/caldav4j/wiki/GET-Method)
 
 
  * CalDAVReport
