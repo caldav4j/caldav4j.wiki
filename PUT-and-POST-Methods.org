@@ -112,3 +112,23 @@ CalendarOutputter outputter = new CalendarOutputter(/* Custom params */);
 		
 HttpPutMethod method = new HttpPutMethod(uri, cr, outputter);
 #+END_SRC
+
+*** POST
+Similarily the creation of this is the same.
+**** With CalDAV4jfactory
+#+BEGIN_SRC java
+String uri = "http://example.com";
+CalendarRequest cr = ... ;
+
+CalDAV4JMethodFactory factory = new CalDAV4JMethodFactory();
+HttpPostMethod method = factory.createPostMethod(uri, cr);
+#+END_SRC
+**** Without
+
+#+BEGIN_SRC java
+String uri = "http://example.com";
+CalendarRequest cr = ... ;
+CalendarOutputter outputter = new CalendarOutputter(/* Custom params */);
+		
+HttpPostMethod method = new HttpPostMethod(uri, cr, outputter);
+#+END_SRC
