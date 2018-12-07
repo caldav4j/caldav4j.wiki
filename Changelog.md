@@ -5,6 +5,7 @@ In 1.0.x (http4client-dev):
   * Update java version to 8, and iCal4j to v3.0.1
   * Change the package structure from `org.osaf.caldav4j` to `com.github.caldav4j`
   * More consistent API throughout, with Apache Jackrabbit WebDAV
+  * Merge PR from @teymourlouie for avoiding CalendarDataProperty NullPointerException. (#92)
 
 In 0.9.x (master):
 
